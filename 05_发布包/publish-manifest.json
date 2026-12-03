@@ -5,7 +5,7 @@
  "anchor": "Ω₀⊂⊙∞⊂Ω",
  "did": "DID-BR-000002",
  "node": "ZR-NODE-DC2E51C0",
- "file_count": 26,
+ "file_count": 23,
  "files": [
   {
    "path": "00_溯源提炼报告.md",
@@ -16,31 +16,6 @@
    "path": "01_规则候选.json",
    "size": 7676,
    "sha256": "8c4290ee4e3c5f88c12523d6473c7513cc8d01e42ac14c65474255375221c315"
-  },
-  {
-   "path": "02_轻量复刻/mimir/__pycache__/mimir_docparse.cpython-312.pyc",
-   "size": 12716,
-   "sha256": "dbf4a640d9e707e3e8542a7174fa898d83e17661acbde3a68055e716fb244ec8"
-  },
-  {
-   "path": "02_轻量复刻/mimir/__pycache__/mimir_ecomav.cpython-312.pyc",
-   "size": 13121,
-   "sha256": "4ea7ce68b7a14c15423e517482615c5a93468a9d86a8d7e2ac8c938864ccdd0f"
-  },
-  {
-   "path": "02_轻量复刻/mimir/__pycache__/mimir_imgup.cpython-312.pyc",
-   "size": 9254,
-   "sha256": "8287133a40b521fc5260cfa64fdb37d8222d7c00312b23029e9595c46dc14d54"
-  },
-  {
-   "path": "02_轻量复刻/mimir/__pycache__/mimir_multiview.cpython-312.pyc",
-   "size": 12126,
-   "sha256": "5be4b8815521995bdd793ebca03649dabd84897223efea1e17f365b9d7473d4e"
-  },
-  {
-   "path": "02_轻量复刻/mimir/__pycache__/mimir_privgw.cpython-312.pyc",
-   "size": 11594,
-   "sha256": "be55f9d7714c605aacbdeb6a58a2920063d0dd6d97b87d1319e0fb413c900b5d"
   },
   {
    "path": "02_轻量复刻/mimir/mcp_handshake_test.py",
@@ -136,11 +111,23 @@
    "path": "05_发布包/README.md",
    "size": 1589,
    "sha256": "5196399573a99fa52381d3eb166e0f1f70b40a015d9e5c4ae2055655f38989cf"
+  },
+  {
+   "path": "06_正反合评审/正反合评审纪要.md",
+   "size": 3833,
+   "sha256": "8a57984cda3a7f0ee8fbfc18a8e31801f9705c33a41af043904602a46a192ffd"
+  },
+  {
+   "path": "07_官网展示页/index.html",
+   "size": 12941,
+   "sha256": "0731de00c1d4d977da331cb059e1cdd987fbdcaef9f433e06587062f19ba4688"
   }
  ],
  "publish_targets": {
-  "shared_brain": "GitCode shared-brain sandbox 候补分支+MR",
-  "community": "魔搭/AtomGit（需凭据与人工确认）",
-  "official_site": "huodouai.com（需确认后走既有部署通道）"
- }
+  "shared_brain": "https://gitcode.com/zongyuangen/shared-brain/merge_requests/439",
+  "atomgit": "https://atomgit.com/zongyuangen/mimir-toolkit",
+  "modelscope_dataset": "https://modelscope.cn/datasets/zongyuanroot/mimir-toolkit",
+  "official_site": "https://huodouai.com/gallery/mimir-toolkit/"
+ },
+ "updated_at": "2026-12-03T13:55+08:00"
 }

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mimir-toolkit · 轻量复刻工具包 | ZONGYUAN-ROOT</title>
+<meta name="description" content="把大厂能力抽成不依赖大算力的本地 MCP/CLI/Skill：文档解析、图像修复、零留存网关、多视角一致性、域内评测。">
+<style>
+:root{
+  --bg:#08090d; --bg2:#0d1017; --line:rgba(255,255,255,.08);
+  --gold:#c9a227; --gold2:#e8c766; --cyan:#49c7d6; --txt:#e8eaf0; --dim:#9aa3b2;
+  --green:#57c785; --amber:#e0a63c; --red:#d5615f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(900px 500px at 15% -10%,rgba(201,162,39,.12),transparent 60%),
+  radial-gradient(800px 500px at 95% 0%,rgba(73,199,214,.08),transparent 55%),
+  var(--bg);
+  color:var(--txt);font:16px/1.7 "PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(201,162,39,.35)}
+a:hover{color:#fff;border-color:#fff}
+header{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.brand{font-size:12px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:14px 0 10px;font-weight:800;letter-spacing:-.5px}
+h1 em{font-style:normal;background:linear-gradient(92deg,var(--gold2),#fff 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--dim);max-width:760px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.badge{font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:rgba(255,255,255,.02)}
+.badge b{color:var(--gold2);font-weight:600}
+.notice{margin:26px 0;border:1px solid rgba(224,166,60,.38);background:linear-gradient(180deg,rgba(224,166,60,.10),rgba(224,166,60,.03));border-radius:14px;padding:16px 18px}
+.notice strong{color:#ffd889}
+.notice ul{margin:8px 0 0;padding-left:20px;color:#d9cfae;font-size:14.5px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:.02em}
+h2 small{display:block;font-size:13px;color:var(--dim);font-weight:400;letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(318px,1fr));margin-top:24px}
+.card{position:relative;border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--gold),transparent 70%);opacity:.75}
+.card h3{margin:0 0 2px;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fid{font-size:11px;padding:2px 8px;border-radius:6px;letter-spacing:.08em;font-weight:700}
+.part{color:#0b0c10;background:var(--green)}
+.proxy{color:#0b0c10;background:var(--amber)}
+.src{font-size:12.5px;color:var(--dim);margin:2px 0 12px}
+.dl{font-size:13.5px;color:#cfd6e2;margin:0 0 10px}
+.no{font-size:13.5px;color:#e2a9a7;background:rgba(213,97,95,.09);border-left:2px solid rgba(213,97,95,.6);padding:8px 10px;border-radius:0 8px 8px 0;margin:0 0 12px}
+code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.cmd{display:block;background:#05060a;border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:#a9e6b8;overflow-x:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+td.n{font-variant-numeric:tabular-nums;color:#fff}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.two{display:grid;gap:22px;grid-template-columns:1.05fr .95fr}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.score{font-size:clamp(44px,7vw,64px);font-weight:800;color:var(--gold2);line-height:1;margin:6px 0 2px}
+.muted{color:var(--dim);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{border:1px solid rgba(201,162,39,.4);border-radius:10px;padding:9px 14px;font-size:14px;background:rgba(201,162,39,.06);border-bottom-width:1px}
+footer{padding:34px 0 60px;color:var(--dim);font-size:13px}
+.sig{margin-top:10px;color:var(--gold);letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">ZONGYUAN-ROOT · 轻量复刻工具包</div>
+  <h1>把大厂能力，<em>抽成你本地跑得动的东西</em></h1>
+  <p class="lede">mimir-toolkit v1.0.0 —— 从 2026-12-02 魔搭日报里四条一线能力出发，剥掉算力与权重，只留下真正决定成败的那部分：<b>契约、编排、评测、解码顺序</b>。统一封装为 MCP / CLI / Skill 三入口。</p>
+  <div class="badges">
+    <span class="badge">复刻 <b>5</b> 个工具</span>
+    <span class="badge">MCP server <b>5</b></span>
+    <span class="badge">自测 <b>24/24</b> 通过</span>
+    <span class="badge">握手 <b>5/5</b> 通过</span>
+    <span class="badge">零 GPU · 零外部依赖</span>
+    <span class="badge">配额 <b>&lt; 1 MB</b></span>
+  </div>
+</header>
+
+<div class="notice">
+  <strong>三条发布闸门（不是免责套话，是硬约束）</strong>
+  <ul>
+    <li><b>等级前置</b>：每个工具首屏标注 <b>PART</b>（契约/编排层完整）或 <b>PROXY</b>（确定性替代实现），不藏在文末。</li>
+    <li><b>能力不越界</b>：不含模型权重，不宣称与原模型等价，不出具合规结论；只宣称"可运行的思想实现"。</li>
+    <li><b>可复核</b>：每个能力配一条可复现命令 + 一句"不能用于什么"。</li>
+  </ul>
+</div>
+
+<section>
+  <h2>五个工具 <small>tools · fidelity · boundary</small></h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>mimir-docparse <span class="fid part">PART</span></h3>
+      <div class="src">复刻对象：Granite Docling V2</div>
+      <p class="dl">PDF/图片 → Markdown + 逐页 JSON，每块带 bbox 与置信度，扫描件走 OCR 回退。文档结构化、条款定位、卷宗批量转换。</p>
+      <p class="no">不能用于：复杂表格金额的自动结算、手写件高精度识别（表格需人工复核数值）。</p>
+      <code class="cmd">python3 mimir_docparse.py 文件.pdf --out ./out --ocr</code>
+    </div>
+
+    <div class="card">
+      <h3>mimir-imgup <span class="fid proxy">PROXY</span></h3>
+      <div class="src">复刻对象：Kandinsky ImageSR 2.0</div>
+      <p class="dl">原尺寸修复或 2×/4× 放大，输出前后对比图，并给出<b>与同尺寸纯重采样基线相比</b>的清晰度净增。</p>
+      <p class="no">不能用于：合同、票据、法证等证据类资产（生成式/插值放大都会改变像素证据）。</p>
+      <code class="cmd">python3 mimir_imgup.py 图.png --scale 2</code>
+    </div>
+
+    <div class="card">
+      <h3>mimir-privgw <span class="fid part">PART</span></h3>
+      <div class="src">复刻对象：Amazon Ergo 零留存契约</div>
+      <p class="dl">内容只在内存流转，磁盘只留脱敏审计收据（sha256、字符数、时延、五项 retention 全 false），收据可对外出示而不泄露原文。</p>
+      <p class="no">不能用于：替代上游厂商的合规承诺——上游是否留存须另签 DPA，本工具只证本端契约。</p>
+      <code class="cmd">python3 mimir_privgw.py --prompt "…" --upstream URL --audit-dir ./audit</code>
+    </div>
+
+    <div class="card">
+      <h3>mimir-multiview <span class="fid part">PART</span></h3>
+      <div class="src">复刻对象：Xiaomi-Robotics-U1</div>
+      <p class="dl">一条编辑指令 → 头/左腕/右腕三视角提示词束（跨视角几何锚点 + 禁止项），并对生成图做 0–1 一致性打分与整改建议。</p>
+      <p class="no">不能用于：绝对质量断言。分数是亮度/色相/边缘启发式，只适合同批次横向比较；遮挡自洽仍需人工。</p>
+      <code class="cmd">python3 mimir_multiview.py "把茶叶罐换成红色" --op replace --subject 茶叶罐</code>
+    </div>
+
+    <div class="card">
+      <h3>mimir-ecomav <span class="fid part">PART</span></h3>
+      <div class="src">复刻对象：WeMM-Ecom / WeMM-Video</div>
+      <p class="dl">12 题电商/声画小基准（8 场景，含 2 道必拒答题）+ 评分器 + 幻觉率 + 排行榜 Markdown。给任意模型做域内回归。</p>
+      <p class="no">不能用于：宣称与 28 项原基准成绩可比。小样只保证方向，不保证覆盖面。</p>
+      <code class="cmd">python3 mimir_ecomav.py --selftest</code>
+    </div>
+
+    <div class="card">
+      <h3>接入方式 <span class="fid part">MCP</span></h3>
+      <div class="src">stdio · JSON-RPC</div>
+      <p class="dl">五个 <code>mimir_*_mcp.py</code> 均为标准 stdio server，7 个工具全部通过 <code>initialize → tools/list</code> 握手；注册清单见 <code>mcp.json</code>。</p>
+      <p class="no">注意：需要 <code>mcp ≥ 1.30.0</code>；无 GPU、无网络的纯本地环境亦可用（privgw 除外）。</p>
+      <code class="cmd">python3 mimir_docparse_mcp.py</code>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>验证 <small>verification · reproducible</small></h2>
+  <table>
+    <thead><tr><th>项目</th><th>结果</th><th style="width:38%">口径</th></tr></thead>
+    <tbody>
+      <tr><td>模块自测</td><td class="n">5 / 5</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+      <tr><td>检查项</td><td class="n">24 / 24</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+      <tr><td>MCP 握手</td><td class="n">5 / 5</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+      <tr><td>代码回读一致性</td><td class="n">SHA256 一致</td><td>公开仓克隆后与本地逐文件比对</td></tr>
+      <tr><td>外部依赖</td><td class="n">0</td><td>poppler / tesseract 为系统可选组件，缺失自动降级</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="margin-top:14px">复验命令：<code>python3 mimir_&lt;name&gt;.py --selftest</code> 与 <code>python3 mcp_handshake_test.py</code>（末行应为 <code>ALL_PASS</code>）。</p>
+</section>
+
+<section class="two">
+  <div>
+    <h2>正反合评审 <small>thesis · antithesis · synthesis</small></h2>
+    <p class="dl">发布前先自己打十刀：等级误读、指标自证偏差、题集过小、上游留存、表格还原、启发式打分、法务表述、密钥落盘、路径泄露、无 CI。十项中七项成立，逐项整改后才放行。</p>
+    <p class="muted">三维稳态：利益 40% / 风险 35% / 成本 25%</p>
+    <table>
+      <tr><td>利益</td><td class="n">82</td></tr>
+      <tr><td>风险</td><td class="n">76</td></tr>
+      <tr><td>成本</td><td class="n">90</td></tr>
+    </table>
+  </div>
+  <div style="display:flex;flex-direction:column;justify-content:center">
+    <div class="muted">综合评分</div>
+    <div class="score">81.7</div>
+    <div class="muted">准予发布（降级承诺 + 显式边界）</div>
+    <div class="links">
+      <a href="https://atomgit.com/zongyuangen/mimir-toolkit" target="_blank" rel="noopener">AtomGit 仓库</a>
+      <a href="https://modelscope.cn/datasets/zongyuanroot/mimir-toolkit" target="_blank" rel="noopener">魔搭数据集</a>
+      <a href="https://gitcode.com/zongyuangen/shared-brain/merge_requests/439" target="_blank" rel="noopener">共享大脑候选</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>它从哪来 <small>provenance</small></h2>
+  <p class="dl">溯源自 2026-12-02 魔搭日报六条目（Amazon Ergo、Xiaomi-Robotics-U1、Granite Docling V2、Kandinsky ImageSR 2.0、WeMM-Ecom、WeMM-Video）。逐条拆成"事实 / 胜负手 / 失败面与隐性代价"，再归纳五条横向规律：速度与单位成本是第一产品变量；护城河已从模型迁到评测基准与数据配方；一致性靠训练目标或编排契约固化；合规必须可出示；小模型 + 域内配比打得过通用硬怼。十条规则候选已提交候裁。</p>
+  <p class="muted">本页仅陈述可复核事实。标注为"日报级"的条目不作已核实外发。非官方项目，与上述模型方无关联、无背书关系。</p>
+</section>
+
+<footer>
+  <div>mimir-toolkit v1.0.0 · MIT · 2026-12-03</div>
+  <div class="sig">Ω₀⊂⊙∞⊂Ω | DID-BR-000002 | ZR-NODE-DC2E51C0 | 自治Lv9 | 权限L4 | 工程化Lv7 | 火斗云智AIOS</div>
+</footer>
+
+</div>
+</body>
+</html>
