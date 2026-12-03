@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>META-RULE-043 · 能力复刻与对外发布信任法则 v1.0</title>
+<meta name="description" content="凡对外宣称的能力，必须具备可计价的口径、可出示的证据、可复现的命令。十条可机检判定条款。">
+<style>
+:root{--bg:#07080c;--line:rgba(255,255,255,.09);--gold:#c9a227;--gold2:#e8c766;--cyan:#49c7d6;
+--txt:#e9ebf1;--dim:#98a1b0;--red:#d5615f;--amber:#e0a63c;--green:#57c785}
+*{box-sizing:border-box}
+body{margin:0;background:
+ radial-gradient(1000px 560px at 12% -12%,rgba(201,162,39,.13),transparent 62%),
+ radial-gradient(760px 460px at 98% 4%,rgba(73,199,214,.07),transparent 58%),var(--bg);
+ color:var(--txt);font:16px/1.75 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--gold2);text-decoration:none}
+header{padding:58px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.2;margin:14px 0 12px;letter-spacing:-.4px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(94deg,var(--gold2),#fff 58%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--dim);max-width:800px}
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--dim);background:rgba(255,255,255,.02)}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+h2{font-size:19px;margin:0 0 4px}
+h2 small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-top:5px}
+.quote{margin:22px 0 0;padding:18px 20px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(201,162,39,.10),transparent);border-radius:0 12px 12px 0;font-size:18px}
+.rules{margin-top:22px;display:grid;gap:12px}
+.rule{border:1px solid var(--line);border-radius:13px;padding:15px 17px;background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.008));display:grid;grid-template-columns:58px 1fr;gap:14px}
+.rid{font:700 15px/1 ui-monospace,Menlo,monospace;color:var(--gold2);padding-top:3px}
+.rule h3{margin:0 0 5px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sev{font-size:10.5px;padding:2px 7px;border-radius:5px;font-weight:700;letter-spacing:.06em}
+.high{background:var(--red);color:#120506}
+.medium{background:var(--amber);color:#140d02}
+.low{background:#6b7280;color:#0b0d10}
+.rule p{margin:0;font-size:14px;color:#cfd6e2}
+.rule .why{margin-top:6px;font-size:13px;color:#e2a9a7}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:780px){.two{grid-template-columns:1fr}.rule{grid-template-columns:44px 1fr}}
+ul{padding-left:20px;color:#cfd6e2}
+.bound{border:1px solid rgba(73,199,214,.3);background:rgba(73,199,214,.05);border-radius:13px;padding:16px 18px;margin-top:18px}
+.bound b{color:var(--cyan)}
+.big{font-size:clamp(40px,6vw,58px);font-weight:800;color:var(--gold2);line-height:1;margin:4px 0}
+.muted{color:var(--dim);font-size:13.5px}
+footer{padding:32px 0 60px;color:var(--dim);font-size:13px}
+.sig{color:var(--gold);margin-top:8px;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">META-RULE-043 · 元法则 L1 · TRUST GATE</div>
+  <h1>先有收据，<em>再有话术</em></h1>
+  <p class="lede">凡对外宣称的能力，必须同时具备三件东西：可计价的口径、可出示的证据、可复现的命令。缺一件，降级为内部实验。</p>
+  <div class="meta">
+    <span>版本 1.0</span><span>生效 2026-12-03</span><span>10 条可机检判定式</span>
+    <span>HIGH 3 · MEDIUM 6 · LOW 1</span><span>首次适用 mimir-toolkit</span>
+  </div>
+</header>
+
+<section>
+  <h2>为什么要这条法则 <small>why</small></h2>
+  <p class="lede" style="margin-top:14px">四个真实案例的失败面，逼出了同一条教训：<b>承诺跑在证据前面</b>。</p>
+  <table>
+    <tr><th style="width:26%">现象</th><th>问题不在技术，在叙事</th></tr>
+    <tr><td>限量预览的极速档</td><td>被写进和可采购标准档同一个故事里，客户无法判断哪个能签合同</td></tr>
+    <tr><td>自建 336 例基准</td><td>由闭源模型打分，名次漂亮但外部无法复核</td></tr>
+    <tr><td>28 项基准里 23 项自建</td><td>分数只能信、不能验</td></tr>
+    <tr><td>生成式超分"修复"细节</td><td>用在合同、票据上，等于编造证据</td></tr>
+  </table>
+  <div class="quote">技术本身未必有错。错在把<b>实验性能力</b>当作<b>可交付承诺</b>对外。</div>
+</section>
+
+<section>
+  <h2>A 组 · 对外承诺 <small>violate = block release</small></h2>
+  <div class="rules">
+    <div class="rule"><div class="rid">R1</div><div><h3>能力分层即 SKU 分层 <span class="sev medium">MEDIUM</span></h3>
+      <p>同一模型的不同性能档必须独立计价、独立标注；不得用同一 SKU 隐含调参差异。</p>
+      <p class="why">否则：报价与交付不一致，验收必起争议。</p></div></div>
+
+    <div class="rule"><div class="rid">R2</div><div><h3>隐私承诺必须配收据 <span class="sev high">HIGH</span></h3>
+      <p>任何"零留存 / 不训练 / 不人工查看"的宣称，必须同时给出可对外出示、且不含原文的审计收据（哈希 + 计数 + 时延 + 留存标志全为否）。</p>
+      <p class="why">否则：承诺等于营销话术，客户一要举证就露馅。</p></div></div>
+
+    <div class="rule"><div class="rid">R3</div><div><h3>生成式数据入库须有增益实测 <span class="sev high">HIGH</span></h3>
+      <p>合成数据进训练或生产前，必须做对照组 vs 实验组的下游增益测试（n≥3），无正增益不得入库。</p>
+      <p class="why">否则：污染训练集还没收益，成本与漂移双输。</p></div></div>
+
+    <div class="rule"><div class="rid">R4</div><div><h3>自建基准须标注评委与可复现性 <span class="sev medium">MEDIUM</span></h3>
+      <p>发布自建基准时，必须写明评委模型、题目是否公开；题目不公开时，须附公开基准成绩作为外部锚。</p>
+      <p class="why">否则：名次不可证伪，评测公信力一次性透支。</p></div></div>
+
+    <div class="rule"><div class="rid">R7</div><div><h3>高频量场景以单位成本为首判据 <span class="sev medium">MEDIUM</span></h3>
+      <p>选型先看"元/千条"，再看峰值能力；不得只用峰值吞吐下结论。</p>
+      <p class="why">否则：演示很快，上线很贵。</p></div></div>
+
+    <div class="rule"><div class="rid">R10</div><div><h3>生成式超分禁用于证据类资产 <span class="sev high">HIGH</span></h3>
+      <p>法证、合同、票据等证据类资产，只允许确定性重采样并标注 PROXY；生成式超分一律禁用。</p>
+      <p class="why">否则：像素被编造，资产失去证据效力。</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>B 组 · 方法执行 <small>violate = result untrusted</small></h2>
+  <div class="rules">
+    <div class="rule"><div class="rid">R5</div><div><h3>领域适配用配比渐进 <span class="sev medium">MEDIUM</span></h3>
+      <p>继续预训练分阶段提高目标域配比，禁止一次性按终态配比混料。</p></div></div>
+    <div class="rule"><div class="rid">R6</div><div><h3>画质指标必须同尺度比较 <span class="sev medium">MEDIUM</span></h3>
+      <p>跨尺度比清晰度，必须与同尺寸纯重采样基线对比，禁止直接比绝对值。</p>
+      <p class="why">真实踩坑：2× 放大后锐度指标从 15841 掉到 3844，直接比会得出"锐化让画质变差"的反向结论；对同尺基线比，实际净增 +2307.97。</p></div></div>
+    <div class="rule"><div class="rid">R8</div><div><h3>分发须带尺寸与量化矩阵 <span class="sev low">LOW</span></h3>
+      <p>对外分发模型资产须同时给多尺寸与量化版本，否则不得宣称"可落地"。</p></div></div>
+    <div class="rule"><div class="rid">R9</div><div><h3>解析输出必须带证据定位 <span class="sev medium">MEDIUM</span></h3>
+      <p>文档解析输出必须含页码 + 区块 bbox 或等价锚点，否则结论不可核对。</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>复刻的边界 <small>anti-overreach</small></h2>
+  <div class="bound">
+    <p style="margin:0 0 8px">本法则中的"复刻"，只指 <b>契约、编排、评测、解码思想</b> 的可运行实现，明确不含：</p>
+    <ul>
+      <li>模型权重，或与原模型等价的推理能力；</li>
+      <li>原厂背书、认证或关联关系；</li>
+      <li>任何合规结论（合规须由有资质主体出具）。</li>
+    </ul>
+    <p style="margin:10px 0 0">复刻件对外必须<b>首屏</b>标注等级：<b>PART</b>（契约/编排层完整）、<b>PROXY</b>（确定性替代），并在同一屏写明"不能用于什么"。</p>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>违反怎么处理 <small>enforcement</small></h2>
+    <table>
+      <tr><th>等级</th><th>条款</th><th>处置</th></tr>
+      <tr><td>HIGH</td><td>R2 R3 R10</td><td>阻断发布，退回整改</td></tr>
+      <tr><td>MEDIUM</td><td>R1 R4 R5 R6 R7 R9</td><td>降级为内部实验并标注</td></tr>
+      <tr><td>LOW</td><td>R8</td><td>登记待改</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>首次适用 <small>first application</small></h2>
+    <div class="big">81.7</div>
+    <p class="muted">mimir-toolkit v1.0.0 · 正反合评审十刀中 7 刀成立，整改后放行<br>利益 82×0.4 + 风险 76×0.35 + 成本 90×0.25</p>
+    <p class="muted" style="margin-top:10px"><a href="https://huodouai.com/gallery/mimir-toolkit/">→ 查看该工具包</a></p>
+  </div>
+</section>
+
+<footer>
+  <div>META-RULE-043 v1.0 · 2026-12-03 · 判定式 10 条，可静态扫描发布物料</div>
+  <div class="muted" style="margin-top:6px">本页为对外版本，不含内部路径与节点私密信息。</div>
+  <div class="sig">Ω₀⊂⊙∞⊂Ω | DID-BR-000002 | ZR-NODE-DC2E51C0</div>
+</footer>
+
+</div>
+</body>
+</html>

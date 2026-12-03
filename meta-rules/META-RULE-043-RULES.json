@@ -1,0 +1,167 @@
+{
+ "rulebook_id": "META-RULE-043-RULES",
+ "parent_law": "META-RULE-043",
+ "layer": "L1_metalaw_executable",
+ "title": "能力复刻与对外发布信任元法则·可机检判定式",
+ "version": "1.0",
+ "effective_at": "2026-12-03",
+ "did": "DID-BR-000002",
+ "anchor": "Ω₀⊂⊙∞⊂Ω",
+ "node": "ZR-NODE-DC2E51C0",
+ "cardinality": 10,
+ "authorization": "user_instruction_20261203 (谭伯漂/DID-BR-000002)：正反合评审通过后写入元法则并对外发布",
+ "scope": "对外发布物料（报价表/发布页/README/技能包/白皮书）、评测结论、隐私承诺、复刻件等级声明",
+ "registry": "PENDING_CLOUD_ADJUDICATION",
+ "ledger": "NOT_APPENDED_BY_NODE",
+ "severity_summary": {
+  "HIGH": 3,
+  "MEDIUM": 6,
+  "LOW": 1
+ },
+ "rules": [
+  {
+   "id": "R1",
+   "origin_candidate": "MR-CAND-20261202-R1",
+   "layer": "L1",
+   "name": "同一模型的不同性能档（如标准/极",
+   "statement": "同一模型的不同性能档（如标准/极速）必须作为独立可计价 SKU 对外，不得以同一 SKU 隐含调参差异。",
+   "check": "for each sku in catalog: assert sku.price is not None and sku.performance_tier is not None; assert len({sku.tier for sku in catalog}) == len(catalog)",
+   "severity_effect": "downgrade_internal",
+   "violation_effect": "对外报价与实际交付性能不一致，企业客户验收时出现口径争议；限量预览档被误当作可采购能力。",
+   "evidence": [
+    "Ergo 标准 400 tok/s vs Turbo 2,200 tok/s，Turbo 限量预览且未公布定价（compotech.com.cn 2026-12-02）"
+   ],
+   "adjudication": "adopted_by_user_20261203_with_conditional_scope"
+  },
+  {
+   "id": "R2",
+   "origin_candidate": "MR-CAND-20261202-R2",
+   "layer": "L1",
+   "name": "任何对外宣称的隐私/零留存承诺，",
+   "statement": "任何对外宣称的隐私/零留存承诺，必须同时产出可对外出示且不含原文的审计收据。",
+   "check": "for each privacy_claim in claims: assert exists receipt where receipt.retention.prompt_stored == false and receipt.prompt_sha256 != '' and secret_text not in receipt_text",
+   "severity_effect": "block_release",
+   "violation_effect": "隐私承诺不可验证，等同营销话术；一旦客户要求举证则无法自证，合同条款失去支撑。",
+   "evidence": [
+    "Ergo 零数据留存 + Amazon Nitro 零操作员访问（compotech.com.cn）",
+    "本地 mimir_privgw 自测 checks.no_content_in_audit/no_content_on_disk 均 PASS"
+   ],
+   "adjudication": "adopted_by_user_20261203_with_conditional_scope"
+  },
+  {
+   "id": "R3",
+   "origin_candidate": "MR-CAND-20261202-R3",
+   "layer": "L1",
+   "name": "生成式数据进入训练或生产前，必须",
+   "statement": "生成式数据进入训练或生产前，必须先出具下游任务增益实测（对照组 vs 实验组），无增益不得入库。",
+   "check": "assert gen_data_record.downstream_metric.delta > 0 and gen_data_record.control_group is not None and gen_data_record.eval_n >= 3",
+   "severity_effect": "block_release",
+   "violation_effect": "合成数据污染训练集而无收益，隐性抬高成本与漂移风险。",
+   "evidence": [
+    "Xiaomi-Robotics-U1：真机五任务 OOD 成功率 11.1%→82.2%，RoboDojo 4.4%→16.3%（arXiv 2612.01730）"
+   ],
+   "adjudication": "adopted_by_user_20261203"
+  },
+  {
+   "id": "R4",
+   "origin_candidate": "MR-CAND-20261202-R4",
+   "layer": "L1",
+   "name": "自建基准对外发布时，必须同时标注",
+   "statement": "自建基准对外发布时，必须同时标注评委模型、题目分布可复现性等级，并附公开基准成绩。",
+   "check": "assert bench.judge_model and bench.items_public in (true,false) and (bench.items_public == true or bench.public_suite_score is not None)",
+   "severity_effect": "downgrade_internal",
+   "violation_effect": "自建集分数不可外部复核，名次结论不可证伪，长期损害评测公信力。",
+   "evidence": [
+    "U1 336 例基准由 Gemini 4 Argon 评分（评委为闭源模型）",
+    "WeMM-Ecom 28 项中 23 项自建，题目未公开"
+   ],
+   "adjudication": "adopted_by_user_20261203"
+  },
+  {
+   "id": "R5",
+   "origin_candidate": "MR-CAND-20261202-R5",
+   "layer": "L2",
+   "name": "领域适配采用配比渐进式继续预训练",
+   "statement": "领域适配采用配比渐进式继续预训练，禁止一次性按目标配比混料。",
+   "check": "for each cpt_stage in stages: assert cpt_stage.domain_ratio <= next_stage.domain_ratio and len(stages) >= 2",
+   "severity_effect": "downgrade_internal",
+   "violation_effect": "一次性高配比混料导致通用能力灾难性遗忘，回归测试出现大面积退化。",
+   "evidence": [
+    "WeMM-Ecom 两阶段继续预训练逐步提高电商配比（arXiv 2611.30662）"
+   ],
+   "adjudication": "adopted_by_user_20261203"
+  },
+  {
+   "id": "R6",
+   "origin_candidate": "MR-CAND-20261202-R6",
+   "layer": "L2",
+   "name": "任何画质/清晰度类指标跨尺度比较",
+   "statement": "任何画质/清晰度类指标跨尺度比较时，必须与同尺寸纯重采样基线对比，禁止直接比较绝对值。",
+   "check": "assert metric_report.baseline_scale == metric_report.actual_scale and metric_report.reported_value == actual - baseline",
+   "severity_effect": "downgrade_internal",
+   "violation_effect": "得出反向结论（如'锐化使画质变差'），错误决策进入资产质检与交付验收。",
+   "evidence": [
+    "本轮 mimir_imgup 首测：2× 放大后 lapvar 由约 15841 降至 3844（尺度效应），与同尺基线比较后净增 +2307.97；修正后自测 PASS"
+   ],
+   "adjudication": "adopted_by_user_20261203"
+  },
+  {
+   "id": "R7",
+   "origin_candidate": "MR-CAND-20261202-R7",
+   "layer": "L1",
+   "name": "高频量场景的技术选型以单位处理成",
+   "statement": "高频量场景的技术选型以单位处理成本（元/千条）为首要判据，峰值能力为次要判据。",
+   "check": "assert selection.cost_per_1k_items is not None and selection.peak_capability_rank is not None and selection.decision_basis == 'unit_cost'",
+   "severity_effect": "downgrade_internal",
+   "violation_effect": "按峰值能力选型导致 token 账单失控，业务量上来后被迫回滚，重复投入。",
+   "evidence": [
+    "WeMM-Video 以原生音画同模替代抽帧+ASR，明确针对闭源全模态在日百万级视频场景的 token 账单失控（报道口径 B）"
+   ],
+   "adjudication": "adopted_by_user_20261203"
+  },
+  {
+   "id": "R8",
+   "origin_candidate": "MR-CAND-20261202-R8",
+   "layer": "L2",
+   "name": "开源/对外分发模型资产须同时提供",
+   "statement": "开源/对外分发模型资产须同时提供多尺寸与量化版本矩阵，否则不得宣称'可落地'。",
+   "check": "assert len(distribution.sizes) >= 2 and len(distribution.quant_variants) >= 2",
+   "severity_effect": "register_todo",
+   "violation_effect": "长尾开发者无法在有限算力上跑通，分发面收窄，开源投入回报不足。",
+   "evidence": [
+    "WeMM 系列 0.8B–35B-A3B 五档 + BF16/FP8/GPTQ/GGUF 全套权重（IT之家/arXiv）"
+   ],
+   "adjudication": "adopted_by_user_20261203"
+  },
+  {
+   "id": "R9",
+   "origin_candidate": "MR-CAND-20261202-R9",
+   "layer": "L2",
+   "name": "文档解析类工具输出必须包含可核对",
+   "statement": "文档解析类工具输出必须包含可核对的证据定位（页码 + 区块 bbox 或等价锚点）。",
+   "check": "assert all(page.blocks or page.text_anchor for page in output.pages) and output.page_count > 0",
+   "severity_effect": "downgrade_internal",
+   "violation_effect": "输出不可逐页核对，审计与合同场景无法采信，'一键转换'只能停留在演示。",
+   "evidence": [
+    "Granite Docling V2 逐页标记与预览（日报 C 级）",
+    "本地 mimir_docparse 输出 blocks[].bbox，自测 block_total>=1 PASS"
+   ],
+   "adjudication": "adopted_by_user_20261203"
+  },
+  {
+   "id": "R10",
+   "origin_candidate": "MR-CAND-20261202-R10",
+   "layer": "L1",
+   "name": "生成式超分/修复不得用于法证、合",
+   "statement": "生成式超分/修复不得用于法证、合同、票据等证据类资产；此类场景仅允许确定性重采样并标注 PROXY。",
+   "check": "assert not (asset.evidence_class in ('legal','financial','forensic') and tool.mode == 'generative')",
+   "severity_effect": "block_release",
+   "violation_effect": "概率编造的纹理进入证据链，构成证据污染，法律与合规风险不可逆。",
+   "evidence": [
+    "Kandinsky ImageSR 2.0 为单步扩散生成式超分（日报 C 级）",
+    "本地 mimir_imgup 标注 fidelity=PROXY 并明确禁用于证据类资产"
+   ],
+   "adjudication": "adopted_by_user_20261203_with_conditional_scope"
+  }
+ ]
+}
