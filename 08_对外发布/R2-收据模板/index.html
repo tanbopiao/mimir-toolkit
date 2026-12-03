@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R2 零留存审计收据 · 出具器 | META-RULE-043</title>
+<style>
+:root{--bg:#07080c;--card:#0e1119;--line:rgba(255,255,255,.1);--gold:#c9a227;--gold2:#e8c766;
+--txt:#e9ebf1;--dim:#96a0af;--red:#d5615f;--green:#57c785;--ink:#0b0d12}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 10% -10%,rgba(201,162,39,.12),transparent 60%),var(--bg);
+color:var(--txt);font:15px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:26px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+.kicker{font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+h1{margin:8px 0 0;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.2px}
+h1 em{font-style:normal;color:var(--gold2)}
+.tip{color:var(--dim);font-size:13px;max-width:520px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 14px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+label{display:block;font-size:12.5px;color:var(--dim);margin:10px 0 4px}
+input[type=text],input[type=number]{width:100%;background:#05060a;border:1px solid var(--line);border-radius:8px;
+color:var(--txt);padding:8px 10px;font:13.5px/1.4 ui-monospace,Menlo,monospace}
+input:focus{outline:none;border-color:rgba(201,162,39,.6)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flags{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.flag{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:13.5px}
+.flag span{color:#cfd6e2}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sw button{background:transparent;border:0;color:var(--dim);padding:4px 12px;font-size:12px;cursor:pointer}
+.sw button.on{background:var(--green);color:#06210f;font-weight:700}
+.sw button.bad{background:var(--red);color:#230808;font-weight:700}
+.alert{margin-top:12px;font-size:13px;border-radius:9px;padding:9px 11px;display:none}
+.alert.err{display:block;background:rgba(213,97,95,.12);border-left:2px solid var(--red);color:#f0b3b1}
+.alert.ok{display:block;background:rgba(87,199,133,.1);border-left:2px solid var(--green);color:#a8e6c0}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button.act{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#20180a;border:0;border-radius:9px;
+padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 14px;cursor:pointer;font-size:14px}
+/* 收据纸 */
+#paper{background:#fbf9f3;color:#1a1a1a;border-radius:10px;padding:26px 26px 20px;font-family:"Songti SC",Georgia,serif;
+box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative}
+#paper:before{content:"";position:absolute;inset:8px;border:1px solid #d8cfb4;border-radius:6px;pointer-events:none}
+.p-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid #8a7a4a;padding-bottom:10px}
+.p-t{font-size:19px;font-weight:700;letter-spacing:.06em}
+.p-s{font-size:11px;color:#6b6046;letter-spacing:.2em;margin-top:3px}
+.p-id{font:12px ui-monospace,Menlo,monospace;color:#5a5238;text-align:right}
+.p-grid{margin-top:14px;font-size:13px}
+.p-grid .r{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dotted #ded5bd}
+.p-grid .k{color:#5f5a4a;min-width:96px}
+.p-grid .v{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;text-align:right;color:#111}
+.p-flags{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:12.5px}
+.p-flags i{color:#1f7a45;font-style:normal;font-weight:700}
+.p-note{margin-top:14px;font-size:11.5px;color:#5f5a4a;line-height:1.6;border-top:1px solid #ddd4bb;padding-top:10px}
+.p-sig{margin-top:16px;display:flex;justify-content:space-between;font-size:11px;color:#6b6046}
+@media print{
+  body{background:#fff}
+  .top,.cols>.panel:first-child,.btns,.no-print{display:none!important}
+  .cols{display:block;margin:0}
+  #paper{box-shadow:none;border-radius:0;padding:0}
+  #paper:before{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="kicker">META-RULE-043 / R2 · 零留存审计收据</div>
+      <h1>出具一张<em>能给客户看的</em>收据</h1>
+    </div>
+    <p class="tip">只填摘要，不填原文。任何一项留存标志为「是」，本页拒绝出具——这条规则不允许通融。</p>
+  </div>
+
+  <div class="cols">
+    <!-- 表单 -->
+    <div class="panel no-print">
+      <h2>填写 · input</h2>
+      <div class="row">
+        <div><label>受理方 / 出具方</label><input type="text" id="issuer" value="ZONGYUAN-ROOT"></div>
+        <div><label>客户名称</label><input type="text" id="client" placeholder="客户全称"></div>
+      </div>
+      <div class="row">
+        <div><label>处理时间（带时区）</label><input type="text" id="ts"></div>
+        <div><label>模型</label><input type="text" id="model" value="ergo-replica"></div>
+      </div>
+      <div><label>上游主机:端口（不含路径与密钥）</label><input type="text" id="host" placeholder="api.example.com:443"></div>
+      <div class="row">
+        <div><label>原文 SHA-256（64 位）</label><input type="text" id="ph" placeholder="由你的系统计算"></div>
+        <div><label>原文长度（字符）</label><input type="number" id="pc" min="0" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label>答复 SHA-256</label><input type="text" id="ah" placeholder="answer sha256"></div>
+        <div><label>答复长度（字符）</label><input type="number" id="ac" min="0" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label>时延（ms）</label><input type="number" id="lat" min="0" value="0"></div>
+        <div><label>复刻等级</label><input type="text" id="fid" value="PART"></div>
+      </div>
+      <div class="flags">
+        <div class="flag"><span>1. 原文是否存储</span><span class="sw" data-k="prompt_stored"><button data-v="0" class="on">否</button><button data-v="1">是</button></span></div>
+        <div class="flag"><span>2. 答复是否存储</span><span class="sw" data-k="output_stored"><button data-v="0" class="on">否</button><button data-v="1">是</button></span></div>
+        <div class="flag"><span>3. 内容是否写日志</span><span class="sw" data-k="content_logged"><button data-v="0" class="on">否</button><button data-v="1">是</button></span></div>
+        <div class="flag"><span>4. 是否有操作员可读</span><span class="sw" data-k="operator_access"><button data-v="0" class="on">否</button><button data-v="1">是</button></span></div>
+        <div class="flag"><span>5. 是否用于训练</span><span class="sw" data-k="training_use"><button data-v="0" class="on">否</button><button data-v="1">是</button></span></div>
+      </div>
+      <div class="alert" id="alert"></div>
+      <div class="btns">
+        <button class="act" onclick="render(true)">生成收据</button>
+        <button class="ghost" onclick="window.print()">打印 / 存 PDF</button>
+        <button class="ghost" onclick="downloadJSON()">下载 JSON</button>
+      </div>
+    </div>
+
+    <!-- 收据 -->
+    <div>
+      <div id="paper">
+        <div class="p-h">
+          <div>
+            <div class="p-t">零留存处理收据</div>
+            <div class="p-s">RETENTION-FREE PROCESSING RECEIPT</div>
+          </div>
+          <div class="p-id" id="p-id">—</div>
+        </div>
+        <div class="p-grid" id="p-body"></div>
+        <div class="p-flags" id="p-flags"></div>
+        <div class="p-note">
+          本收据证明：本次处理过程中，服务端未存储、未记录、未用于训练上述内容，且无人工查看。
+          收据本身仅含不可逆摘要与计数，不含原文。客户可用自己持有的原文计算 SHA-256 与本据比对：
+          一致即证明本据对应本次处理；不一致则本据无效。<br>
+          本收据仅覆盖本端（出具方）处理环节；上游模型服务方的数据留存行为由其自身条款与服务协议约束，不在本据证明范围内。
+        </div>
+        <div class="p-sig"><span id="p-issuer">ZONGYUAN-ROOT</span><span>Ω₀⊂⊙∞⊂Ω · DID-BR-000002</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S={prompt_stored:0,output_stored:0,content_logged:0,operator_access:0,training_use:0};
+const NAMES={prompt_stored:"原文存储",output_stored:"答复存储",content_logged:"内容日志",operator_access:"操作员可读",training_use:"训练使用"};
+const V=(id)=>document.getElementById(id).value.trim();
+function pad(n){return String(n).padStart(2,"0")}
+function nowTs(){const d=new Date();const o=-d.getTimezoneOffset()/60;
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+(o>=0?"+":"-")+pad(Math.abs(o))+"00"}
+document.getElementById("ts").value=nowTs();
+
+document.querySelectorAll(".sw").forEach(sw=>{
+  sw.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    const k=sw.dataset.k, v=+b.dataset.v;
+    S[k]=v;
+    [...sw.querySelectorAll("button")].forEach(x=>{x.className="";});
+    b.className = v===0 ? "on" : "bad";
+    render(false);
+  });
+});
+
+function rid(){
+  const d=new Date(), hex=Math.random().toString(16).slice(2,10);
+  return "PRIV-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+"-"+hex;
+}
+function isValidHash(h){return /^[0-9a-f]{64}$/.test(h)}
+let LAST=null;
+function render(strict){
+  const bad=Object.entries(S).filter(([k,v])=>v===1).map(([k])=>NAMES[k]);
+  const el=document.getElementById("alert");
+  if(bad.length){
+    el.className="alert err";
+    el.textContent="拒绝出具：以下项为「是」——"+bad.join("、")+"。零留存收据的前提是五项全为否，任何一项为是都不得出具本收据。";
+    document.getElementById("paper").style.opacity=.45; return;
+  }
+  const ph=V("ph"), ah=V("ah");
+  const hErr=[];
+  if(strict && !isValidHash(ph)) hErr.push("原文 SHA-256 需为 64 位小写十六进制");
+  if(ah && !isValidHash(ah)) hErr.push("答复 SHA-256 格式不正确");
+  if(hErr.length){ el.className="alert err"; el.textContent="请修正："+hErr.join("；"); return; }
+
+  document.getElementById("paper").style.opacity=1;
+  el.className="alert ok"; el.textContent="收据可出具：五项留存标志全为否。";
+
+  const id = document.getElementById("p-id").textContent;
+  const cur = (id==="—"||!id) ? rid() : id;
+  document.getElementById("p-id").textContent = cur;
+  document.getElementById("p-issuer").textContent = V("issuer")||"ZONGYUAN-ROOT";
+
+  const rows=[
+    ["客户",V("client")||"—"],
+    ["处理时间",V("ts")],
+    ["模型",V("model")||"—"],
+    ["上游主机",V("host")||"—"],
+    ["原文摘要",ph||"—"],
+    ["原文长度",(V("pc")||"0")+" 字符"],
+    ["答复摘要",ah||"—"],
+    ["答复长度",(V("ac")||"0")+" 字符"],
+    ["处理时延",(V("lat")||"0")+" ms"],
+    ["复刻等级",V("fid")||"PART"]
+  ];
+  document.getElementById("p-body").innerHTML = rows.map(([k,v])=>
+    `<div class="r"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");
+  document.getElementById("p-flags").innerHTML =
+    Object.keys(S).map(k=>`<div>${NAMES[k]}：<i>未发生</i></div>`).join("");
+
+  LAST={receipt_id:cur,anchor:"Ω₀⊂⊙∞⊂Ω",did:"DID-BR-000002",engine:"mimir_privgw",fidelity:V("fid")||"PART",
+    retention:{...Object.fromEntries(Object.entries(S).map(([k,v])=>[k,v===1]))},
+    prompt_sha256:ph,prompt_chars:+(V("pc")||0),answer_sha256:ah,answer_chars:+(V("ac")||0),
+    model:V("model"),upstream_host:V("host"),latency_ms:+(V("lat")||0),ts:V("ts"),client:V("client"),issuer:V("issuer")};
+}
+function downloadJSON(){
+  render(true); if(!LAST) return;
+  const blob=new Blob([JSON.stringify(LAST,null,1)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=(LAST.receipt_id||"receipt")+".json"; a.click();
+}
+render(false);
+</script>
+</body>
+</html>

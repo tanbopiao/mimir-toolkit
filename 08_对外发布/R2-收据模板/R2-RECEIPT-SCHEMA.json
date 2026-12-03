@@ -1,0 +1,105 @@
+{
+ "schema_id": "R2-RECEIPT-SCHEMA",
+ "version": "1.0",
+ "rule": "META-RULE-043/R2",
+ "effective_at": "2026-12-03",
+ "purpose": "对外出示的零留存审计收据：证明内容未落盘，同时不泄露原文。",
+ "required": [
+  "receipt_id",
+  "anchor",
+  "did",
+  "engine",
+  "fidelity",
+  "retention",
+  "prompt_sha256",
+  "prompt_chars",
+  "answer_sha256",
+  "answer_chars",
+  "ts"
+ ],
+ "fields": {
+  "receipt_id": {
+   "type": "string",
+   "pattern": "^PRIV-[0-9]{8}T[0-9]{6}-[0-9a-f]{8}$",
+   "desc": "唯一收据号，可公开引用"
+  },
+  "anchor": {
+   "type": "string",
+   "const": "Ω₀⊂⊙∞⊂Ω",
+   "desc": "确权锚定"
+  },
+  "did": {
+   "type": "string",
+   "const": "DID-BR-000002",
+   "desc": "出具方 DID"
+  },
+  "engine": {
+   "type": "string",
+   "desc": "出具工具，如 mimir_privgw"
+  },
+  "fidelity": {
+   "type": "string",
+   "enum": [
+    "PART",
+    "PROXY"
+   ],
+   "desc": "复刻等级，禁止留空"
+  },
+  "retention": {
+   "type": "object",
+   "required": [
+    "prompt_stored",
+    "output_stored",
+    "content_logged",
+    "operator_access",
+    "training_use"
+   ],
+   "desc": "五项必须全部为 false 才是有效零留存收据"
+  },
+  "prompt_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "desc": "原文不可逆摘要，用于客户自证同一性"
+  },
+  "answer_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "prompt_chars": {
+   "type": "integer",
+   "min": 0
+  },
+  "answer_chars": {
+   "type": "integer",
+   "min": 0
+  },
+  "model": {
+   "type": "string"
+  },
+  "upstream_host": {
+   "type": "string",
+   "desc": "上游主机:端口；不含路径与凭据"
+  },
+  "latency_ms": {
+   "type": "integer",
+   "min": 0
+  },
+  "ts": {
+   "type": "string",
+   "desc": "ISO8601 带时区"
+  }
+ },
+ "must_not_contain": [
+  "原文",
+  "api_key",
+  "Authorization",
+  "文件路径",
+  "内网 IP 段全量清单"
+ ],
+ "invalid_if": [
+  "retention 任一项为 true 或缺失",
+  "prompt_sha256 与客户持有的原文哈希不一致",
+  "收据文本内出现原文片段"
+ ],
+ "verification": "客户侧：sha256(原文) 与 prompt_sha256 比对；一致即证明本条收据对应本次内容，而收据本身不含内容。"
+}

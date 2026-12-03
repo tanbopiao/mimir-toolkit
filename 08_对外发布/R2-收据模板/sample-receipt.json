@@ -1,0 +1,22 @@
+{
+ "receipt_id": "PRIV-20261203T135905-c7513c4d",
+ "anchor": "Ω₀⊂⊙∞⊂Ω",
+ "did": "DID-BR-000002",
+ "engine": "mimir_privgw",
+ "fidelity": "PART",
+ "retention": {
+  "prompt_stored": false,
+  "output_stored": false,
+  "content_logged": false,
+  "operator_access": false,
+  "training_use": false
+ },
+ "prompt_sha256": "c7513c4dbeb2e737182957af986b39653f06107df2cb71675f4494d223816bcc",
+ "prompt_chars": 51,
+ "answer_sha256": "6daaed574fdb2f3da7d6be230412c4f8cbd522db6adff479ecde1f66c41655e7",
+ "answer_chars": 45,
+ "model": "mock",
+ "upstream_host": "127.0.0.1:35819",
+ "latency_ms": 17,
+ "ts": "2026-12-03T13:59:05+0800"
+}
