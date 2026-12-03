@@ -1,0 +1,162 @@
+{
+ "verified_at": "2026-12-03T13:39:40+0800",
+ "anchor": "Ω₀⊂⊙∞⊂Ω",
+ "did": "DID-BR-000002",
+ "selftests": [
+  {
+   "module": "mimir_docparse",
+   "ok": true,
+   "checks": {
+    "engine_ok": true,
+    "text_extracted": true,
+    "blocks_ge_1": true,
+    "outputs_written": true
+   },
+   "evidence": {}
+  },
+  {
+   "module": "mimir_imgup",
+   "ok": true,
+   "checks": {
+    "x2_ok": true,
+    "x4_ok": true,
+    "sharpness_up_vs_resize": true,
+    "compare_written": true
+   },
+   "evidence": {
+    "x4_size": [
+     1280,
+     800
+    ]
+   }
+  },
+  {
+   "module": "mimir_privgw",
+   "ok": true,
+   "checks": {
+    "chain_ok": true,
+    "echo_ok": true,
+    "receipt_hash_recompute": true,
+    "no_content_in_audit": true,
+    "no_content_on_disk": true,
+    "retention_flags_false": true
+   },
+   "evidence": {}
+  },
+  {
+   "module": "mimir_multiview",
+   "ok": true,
+   "checks": {
+    "compile_ok": true,
+    "anchor_in_prompt": true,
+    "negatives_applied": true,
+    "ab_ge_07": true,
+    "ac_lt_ab": true
+   },
+   "evidence": {
+    "score_ab": 0.854,
+    "score_ac": 0.25
+   }
+  },
+  {
+   "module": "mimir_ecomav",
+   "ok": true,
+   "checks": {
+    "oracle_100": true,
+    "naive_lower": true,
+    "hallucination_detected": true,
+    "scene_breakdown": true,
+    "board_md": true
+   },
+   "evidence": {
+    "oracle": {
+     "accuracy_pct": 100.0,
+     "refusal_pass_pct": 100.0,
+     "hallucination_rate_pct": 0.0
+    },
+    "naive": {
+     "accuracy_pct": 25.0,
+     "refusal_pass_pct": 0.0,
+     "hallucination_rate_pct": 0.0
+    }
+   }
+  }
+ ],
+ "mcp_handshake": {
+  "all_pass": true,
+  "servers": [
+   {
+    "server": "docparse",
+    "init_ok": true,
+    "server_name": "mimir-docparse",
+    "tools": [
+     "docparse"
+    ],
+    "expected": [
+     "docparse"
+    ],
+    "pass": true
+   },
+   {
+    "server": "imgup",
+    "init_ok": true,
+    "server_name": "mimir-imgup",
+    "tools": [
+     "imgup"
+    ],
+    "expected": [
+     "imgup"
+    ],
+    "pass": true
+   },
+   {
+    "server": "privgw",
+    "init_ok": true,
+    "server_name": "mimir-privgw",
+    "tools": [
+     "privgw_chat"
+    ],
+    "expected": [
+     "privgw_chat"
+    ],
+    "pass": true
+   },
+   {
+    "server": "multiview",
+    "init_ok": true,
+    "server_name": "mimir-multiview",
+    "tools": [
+     "multiview_compile",
+     "multiview_score"
+    ],
+    "expected": [
+     "multiview_compile",
+     "multiview_score"
+    ],
+    "pass": true
+   },
+   {
+    "server": "ecomav",
+    "init_ok": true,
+    "server_name": "mimir-ecomav",
+    "tools": [
+     "ecomav_bench",
+     "ecomav_grade"
+    ],
+    "expected": [
+     "ecomav_bench",
+     "ecomav_grade"
+    ],
+    "pass": true
+   }
+  ]
+ },
+ "summary": {
+  "modules": 5,
+  "modules_pass": 5,
+  "checks_total": 24,
+  "checks_pass": 24,
+  "mcp_servers": 5,
+  "mcp_pass": true
+ }
+}

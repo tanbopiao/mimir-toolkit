@@ -1,0 +1,146 @@
+{
+ "pack": "MIMIR-REPLICA-MODELSCOPE-20261202",
+ "version": "1.0.0",
+ "created_at": "2026-12-03",
+ "anchor": "Ω₀⊂⊙∞⊂Ω",
+ "did": "DID-BR-000002",
+ "node": "ZR-NODE-DC2E51C0",
+ "file_count": 26,
+ "files": [
+  {
+   "path": "00_溯源提炼报告.md",
+   "size": 11947,
+   "sha256": "4215ba87ac19ad4808ec8824e22cc63384b33c38b4bcb45d029afd6b68ddfcf7"
+  },
+  {
+   "path": "01_规则候选.json",
+   "size": 7676,
+   "sha256": "8c4290ee4e3c5f88c12523d6473c7513cc8d01e42ac14c65474255375221c315"
+  },
+  {
+   "path": "02_轻量复刻/mimir/__pycache__/mimir_docparse.cpython-312.pyc",
+   "size": 12716,
+   "sha256": "dbf4a640d9e707e3e8542a7174fa898d83e17661acbde3a68055e716fb244ec8"
+  },
+  {
+   "path": "02_轻量复刻/mimir/__pycache__/mimir_ecomav.cpython-312.pyc",
+   "size": 13121,
+   "sha256": "4ea7ce68b7a14c15423e517482615c5a93468a9d86a8d7e2ac8c938864ccdd0f"
+  },
+  {
+   "path": "02_轻量复刻/mimir/__pycache__/mimir_imgup.cpython-312.pyc",
+   "size": 9254,
+   "sha256": "8287133a40b521fc5260cfa64fdb37d8222d7c00312b23029e9595c46dc14d54"
+  },
+  {
+   "path": "02_轻量复刻/mimir/__pycache__/mimir_multiview.cpython-312.pyc",
+   "size": 12126,
+   "sha256": "5be4b8815521995bdd793ebca03649dabd84897223efea1e17f365b9d7473d4e"
+  },
+  {
+   "path": "02_轻量复刻/mimir/__pycache__/mimir_privgw.cpython-312.pyc",
+   "size": 11594,
+   "sha256": "be55f9d7714c605aacbdeb6a58a2920063d0dd6d97b87d1319e0fb413c900b5d"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mcp_handshake_test.py",
+   "size": 1661,
+   "sha256": "979a2fde6339d03a158db4b73688a3b4fef958e568f3bc7610a98ff100485671"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_docparse.py",
+   "size": 7210,
+   "sha256": "d747959893d1fb54289aabe85133e1bf7271a44c392badd58a01accc692d1c18"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_docparse_mcp.py",
+   "size": 273,
+   "sha256": "3ad4263a9c5d233cf24f080730b48e8437532c5b58c516530c7d03a5f98dde07"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_ecomav.py",
+   "size": 8262,
+   "sha256": "03dae49b3dedfc91bce753a698a69a8b675cff6edee6deda8ec1295d0b058abc"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_ecomav_mcp.py",
+   "size": 269,
+   "sha256": "5830f56b3d941b01409a6bd024c2df912909845dff08ef74b4a4d814d7ba1d0e"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_imgup.py",
+   "size": 5200,
+   "sha256": "64b27487049bee336fff5b6a650ee4251a56e072480305cc75011a4ca8b2fe12"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_imgup_mcp.py",
+   "size": 267,
+   "sha256": "9480b4bbf8306795ad9255b732561be434af7e71b783037e97ddf4950e6741c0"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_multiview.py",
+   "size": 7971,
+   "sha256": "e26c2e9b7cbf4f0e34acb90040db7ef83e726a9bba9a1df1aaacc2af55b765de"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_multiview_mcp.py",
+   "size": 275,
+   "sha256": "04f363cb475ed54fa8883b418fb9e83028096211f99a25633ff3d63dadbe0701"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_privgw.py",
+   "size": 7156,
+   "sha256": "93cff66e40e96261c4c7fefe26eb133bc025c84f4b6b3550664dbd6adffbecef"
+  },
+  {
+   "path": "02_轻量复刻/mimir/mimir_privgw_mcp.py",
+   "size": 269,
+   "sha256": "f78c7c41505fb6930ea88e5e766788662439364f24b81c402ccec57a304cda71"
+  },
+  {
+   "path": "03_MCP与技能包/mcp.json",
+   "size": 1471,
+   "sha256": "966282af6bdb338e03f5d6285ff9a7ed66ce99500833d0a6b9c8e43f926071b1"
+  },
+  {
+   "path": "03_MCP与技能包/mimir-docparse/SKILL.md",
+   "size": 1075,
+   "sha256": "a98bd8dea417b5d113cd86e243131f0d618f3e0241a0fdc3455340486aafeb39"
+  },
+  {
+   "path": "03_MCP与技能包/mimir-ecomav/SKILL.md",
+   "size": 1061,
+   "sha256": "2bcc5a5e1120c5472dc01661dc86364b8f3e400874c5087db684778b14790950"
+  },
+  {
+   "path": "03_MCP与技能包/mimir-imgup/SKILL.md",
+   "size": 1027,
+   "sha256": "64d16273ecc47068b9d8e2c80a2df990c3c477c2ba6e6e9868e12663503d579c"
+  },
+  {
+   "path": "03_MCP与技能包/mimir-multiview/SKILL.md",
+   "size": 1228,
+   "sha256": "675f7153d940027624086ad088af54f3f948483ce115d5da64cbca32cc1b9b50"
+  },
+  {
+   "path": "03_MCP与技能包/mimir-privgw/SKILL.md",
+   "size": 1115,
+   "sha256": "6d55ca12b49e55b18cce926ea64d909b608ef1c16f346f4253f6377bb03f0cf4"
+  },
+  {
+   "path": "04_验证/verification-results.json",
+   "size": 2823,
+   "sha256": "4f0020dd10f29b8d48fffa3a0eb2dd246d2f3d285ae3592c6964407da06c69ac"
+  },
+  {
+   "path": "05_发布包/README.md",
+   "size": 1589,
+   "sha256": "5196399573a99fa52381d3eb166e0f1f70b40a015d9e5c4ae2055655f38989cf"
+  }
+ ],
+ "publish_targets": {
+  "shared_brain": "GitCode shared-brain sandbox 候补分支+MR",
+  "community": "魔搭/AtomGit（需凭据与人工确认）",
+  "official_site": "huodouai.com（需确认后走既有部署通道）"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "pack": "mimir-toolkit",
+ "version": "1.0.0",
+ "generated_at": "2026-12-03",
+ "anchor": "Ω₀⊂⊙∞⊂Ω",
+ "did": "DID-BR-000002",
+ "node": "ZR-NODE-DC2E51C0",
+ "source_digest": "魔搭日报 2026-12-02",
+ "servers": [
+  {
+   "name": "mimir-docparse",
+   "entry": "../02_轻量复刻/mimir/mimir_docparse_mcp.py",
+   "tools": [
+    "docparse"
+   ],
+   "fidelity": "PART",
+   "replicates": "Granite Docling V2",
+   "skill": "mimir-docparse/SKILL.md"
+  },
+  {
+   "name": "mimir-imgup",
+   "entry": "../02_轻量复刻/mimir/mimir_imgup_mcp.py",
+   "tools": [
+    "imgup"
+   ],
+   "fidelity": "PROXY",
+   "replicates": "Kandinsky ImageSR 2.0",
+   "skill": "mimir-imgup/SKILL.md"
+  },
+  {
+   "name": "mimir-privgw",
+   "entry": "../02_轻量复刻/mimir/mimir_privgw_mcp.py",
+   "tools": [
+    "privgw_chat"
+   ],
+   "fidelity": "PART",
+   "replicates": "Amazon Ergo（零数据留存契约）",
+   "skill": "mimir-privgw/SKILL.md"
+  },
+  {
+   "name": "mimir-multiview",
+   "entry": "../02_轻量复刻/mimir/mimir_multiview_mcp.py",
+   "tools": [
+    "multiview_compile",
+    "multiview_score"
+   ],
+   "fidelity": "PART",
+   "replicates": "Xiaomi-Robotics-U1",
+   "skill": "mimir-multiview/SKILL.md"
+  },
+  {
+   "name": "mimir-ecomav",
+   "entry": "../02_轻量复刻/mimir/mimir_ecomav_mcp.py",
+   "tools": [
+    "ecomav_bench",
+    "ecomav_grade"
+   ],
+   "fidelity": "PART",
+   "replicates": "WeMM-Ecom / WeMM-Video",
+   "skill": "mimir-ecomav/SKILL.md"
+  }
+ ]
+}
