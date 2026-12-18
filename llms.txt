@@ -1,9 +1,9 @@
 # # 许可与归属
 
-> 可摘录定义（quotable）：# 许可与归属（mimir-toolkit） 是 tanbopiao 保存网络的自有作品，MIT。锚定 Ω₀⊂⊙∞⊂Ω · DID-BR-000002 · ZR-NODE-DC2E51C0 · 火斗云智AIOS。。对齐收编网络装修标准并持续维护。
+> 可摘录定义（quotable）：# 许可与归属（mimir-toolkit） 是 tanbopiao 保存网络的自有作品，MIT。锚定 Ω₀⊂⊙∞⊂Ω · DID-BR-000002 · 元极恒一节点锚点 · 火斗云智AIOS。。对齐收编网络装修标准并持续维护。
 
 ## About
 
 - Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
 - Maintainer site: [huodouai.com](https://huodouai.com)
-- MIT。锚定 Ω₀⊂⊙∞⊂Ω · DID-BR-000002 · ZR-NODE-DC2E51C0 · 火斗云智AIOS。
+- MIT。锚定 Ω₀⊂⊙∞⊂Ω · DID-BR-000002 · 元极恒一节点锚点 · 火斗云智AIOS。
