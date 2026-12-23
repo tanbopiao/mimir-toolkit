@@ -34,3 +34,12 @@ The [tanbopiao preservation network](https://github.com/tanbopiao) — maintaine
 
 **Is this part of a larger network?**
 Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.
+
+## Agent 一键接入
+
+```bash
+# 产物归档仓：按 00–08 目录顺序查阅；各阶段产物以目录内 README/清单为准
+```
+
+- 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
+- 技能卡：[SKILL.md](SKILL.md)
